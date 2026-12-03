@@ -2574,8 +2574,8 @@ void SeasideCache::contactsAvailable()
         return;
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
-    QSet<QContactDetail::DetailType> queryDetailTypes
-            = QSet<QContactDetail::DetailType>(detailTypesHint(fetchHint).begin(), detailTypesHint(fetchHint).end());
+    const DetailList hintTypes = detailTypesHint(fetchHint);
+    QSet<QContactDetail::DetailType> queryDetailTypes(hintTypes.begin(), hintTypes.end());
 #else
     QSet<QContactDetail::DetailType> queryDetailTypes = detailTypesHint(fetchHint).toSet();
 #endif
@@ -3112,9 +3112,8 @@ void SeasideCache::addressRequestStateChanged(QContactAbstractRequest::State sta
     // results are complete, so record them in the cache
     QContactFetchRequest *request = static_cast<QContactFetchRequest *>(sender());
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
-    QSet<QContactDetail::DetailType> queryDetailTypes
-            = QSet<QContactDetail::DetailType>(detailTypesHint(request->fetchHint()).begin(),
-                                               detailTypesHint(request->fetchHint()).end());
+    const DetailList hintTypes = detailTypesHint(request->fetchHint());
+    QSet<QContactDetail::DetailType> queryDetailTypes(hintTypes.begin(), hintTypes.end());
 #else
     QSet<QContactDetail::DetailType> queryDetailTypes = detailTypesHint(request->fetchHint()).toSet();
 #endif
