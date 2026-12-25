@@ -93,7 +93,9 @@ public:
         qmlRegisterType<SeasideFilteredModel>(uri, 1, 0, "PeopleModel");
         qmlRegisterType<SeasideAddressBookModel>(uri, 1, 0, "AddressBookModel");
         qmlRegisterType<SeasideDisplayLabelGroupModel>(uri, 1, 0, "PeopleDisplayLabelGroupModel");
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
+        qmlRegisterAnonymousType<SeasidePersonAttached>(uri, 1);
+#else
         qmlRegisterType<SeasidePersonAttached>();
 #endif
         qmlRegisterType<SeasidePerson>(uri, 1, 0, "Person");

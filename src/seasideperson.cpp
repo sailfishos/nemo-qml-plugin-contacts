@@ -465,7 +465,7 @@ QString SeasidePerson::department() const
 void SeasidePerson::setDepartment(const QString &department)
 {
     QStringList dept;
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     foreach (const QString &field, department.split(QChar::fromLatin1(';'), Qt::SkipEmptyParts)) {
 #else
     foreach (const QString &field, department.split(QChar::fromLatin1(';'), QString::SkipEmptyParts)) {
@@ -2313,7 +2313,7 @@ QStringList SeasidePerson::avatarUrlsExcluding(const QStringList &excludeMetadat
 
         urls.insert(avatar.imageUrl().toString());
     }
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     return urls.values();
 #else
     return urls.toList();

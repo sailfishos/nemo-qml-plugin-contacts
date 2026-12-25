@@ -81,7 +81,7 @@ QString delimiter(QString::fromLatin1("\n    "));
 void errorMessage(const QString &s)
 {
     QTextStream ts(stderr);
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     ts << s << Qt::endl;
 #else
     ts << s << endl;
@@ -134,7 +134,7 @@ const QList<QContactCollection>& managerCollections()
 QSet<quint32> parseIds(const QString &ids)
 {
     QSet<quint32> rv;
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     foreach (const QString &id, ids.split(QChar::fromLatin1(','), Qt::SkipEmptyParts)) {
 #else
     foreach (const QString &id, ids.split(QChar::fromLatin1(','), QString::SkipEmptyParts)) {
@@ -758,14 +758,14 @@ int deleteContacts(char **begin, char **end)
     }
 
     QTextStream output(stdout);
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     output << QString::fromLatin1("\nSelected contacts:\n") << Qt::flush;
 #else
     output << QString::fromLatin1("\nSelected contacts:\n") << flush;
 #endif
     QSet<quint32> contactIds(parseIds(begin, end));
     printContactSummary(manager().contacts(contactIdsFilter(contactIds)));
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     output << QString::fromLatin1("\nAre you sure you want to delete these contacts? (y/N):") << Qt::flush;
 #else
     output << QString::fromLatin1("\nAre you sure you want to delete these contacts? (y/N):") << flush;

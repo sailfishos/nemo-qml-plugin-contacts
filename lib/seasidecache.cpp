@@ -1261,7 +1261,7 @@ void SeasideCache::decomposeDisplayLabel(const QString &formattedDisplayLabel, Q
 
     // Try to parse the structure from the formatted name
     // TODO: Use MBreakIterator for localized splitting
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     QStringList tokens(formattedDisplayLabel.split(QChar::fromLatin1(' '), Qt::SkipEmptyParts));
 #else
     QStringList tokens(formattedDisplayLabel.split(QChar::fromLatin1(' '), QString::SkipEmptyParts));
@@ -1900,7 +1900,7 @@ void SeasideCache::startRequest(bool *idleProcessing)
         } else {
             // Fetch the constituent information (even if they're already in the
             // cache, because we don't update non-aggregates on change notifications)
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
             m_fetchByIdRequest.setIds(m_constituentIds.values());
 #else
             m_fetchByIdRequest.setIds(m_constituentIds.toList());
@@ -2573,7 +2573,7 @@ void SeasideCache::contactsAvailable()
     if (contacts.isEmpty())
         return;
 
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     const DetailList hintTypes = detailTypesHint(fetchHint);
     QSet<QContactDetail::DetailType> queryDetailTypes(hintTypes.begin(), hintTypes.end());
 #else
@@ -3111,7 +3111,7 @@ void SeasideCache::addressRequestStateChanged(QContactAbstractRequest::State sta
 
     // results are complete, so record them in the cache
     QContactFetchRequest *request = static_cast<QContactFetchRequest *>(sender());
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     const DetailList hintTypes = detailTypesHint(request->fetchHint());
     QSet<QContactDetail::DetailType> queryDetailTypes(hintTypes.begin(), hintTypes.end());
 #else

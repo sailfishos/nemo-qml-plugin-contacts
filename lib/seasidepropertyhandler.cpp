@@ -156,7 +156,7 @@ void processOnlineAccount(const QVersitProperty &property, bool *alreadyProcesse
     const QString detail(property.variantValue().toString());
 
     // The format is: URI/path/display-name/icon-path/service-provider/service-provider-display-name
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     const QStringList details(detail.split(QLatin1Char(';'), Qt::KeepEmptyParts));
 #else
     const QStringList details(detail.split(QLatin1Char(';'), QString::KeepEmptyParts));
@@ -175,7 +175,7 @@ void processOnlineAccount(const QVersitProperty &property, bool *alreadyProcesse
         updatedDetails->append(qcoa);
 
         // Since it is a demo account, give it a random presence state
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#if QT_VERSION >= QT_VERSION_CHECK(5, 10, 0)
         const int state = (rand() % 4);
 #else
         const int state = (qrand() % 4);
