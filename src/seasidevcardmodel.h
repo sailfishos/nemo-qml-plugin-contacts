@@ -49,6 +49,7 @@ QTCONTACTS_USE_NAMESPACE
 class SeasideVCardModel : public QAbstractListModel, public QQmlParserStatus
 {
     Q_OBJECT
+    Q_INTERFACES(QQmlParserStatus)
     Q_PROPERTY(QUrl source READ source WRITE setSource NOTIFY sourceChanged)
     Q_PROPERTY(DisplayLabelOrder displayLabelOrder READ displayLabelOrder NOTIFY displayLabelOrderChanged)
     Q_PROPERTY(int count READ count NOTIFY countChanged)
@@ -94,8 +95,8 @@ public:
     Q_INVOKABLE SeasidePerson *getPerson(int index) const;
 
 protected:
-    void classBegin();
-    void componentComplete();
+    void classBegin() override;
+    void componentComplete() override;
 
 signals:
     void sourceChanged();

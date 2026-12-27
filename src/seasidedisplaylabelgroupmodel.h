@@ -61,6 +61,7 @@ public:
 class SeasideDisplayLabelGroupModel : public QAbstractListModel, public QQmlParserStatus, public SeasideDisplayLabelGroupChangeListener
 {
     Q_OBJECT
+    Q_INTERFACES(QQmlParserStatus)
     Q_PROPERTY(int count READ rowCount NOTIFY countChanged)
     Q_PROPERTY(int minimumCount READ minimumCount CONSTANT)
     Q_PROPERTY(int maximumCount WRITE setMaximumCount READ maximumCount NOTIFY maximumCountChanged)

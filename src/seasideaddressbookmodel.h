@@ -47,6 +47,7 @@ QTCONTACTS_USE_NAMESPACE
 class SeasideAddressBookModel : public QAbstractListModel, public QQmlParserStatus
 {
     Q_OBJECT
+    Q_INTERFACES(QQmlParserStatus)
     Q_PROPERTY(int count READ rowCount NOTIFY countChanged)
     Q_PROPERTY(int contactId READ contactId WRITE setContactId NOTIFY contactIdChanged)
 
